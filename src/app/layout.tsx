@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     locale: "ru_KZ",
     siteName: company.brand,
   },
+  ...(site.isDemo && { robots: { index: false, follow: false } }),
   twitter: { card: "summary_large_image" },
 };
 
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ru"
+      data-demo={site.isDemo || undefined}
       data-scroll-behavior="smooth"
       className={`${sofia.variable} ${sofiaCondensed.variable} antialiased`}
     >

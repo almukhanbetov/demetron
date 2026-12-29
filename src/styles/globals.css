@@ -38,8 +38,15 @@
   --ring: var(--signal);
 
   --radius: 0.375rem;
-  --header-h: 4.5rem;
+  --bar-h: 4.5rem;
+  --demo-h: 0rem;
+  --header-h: calc(var(--bar-h) + var(--demo-h));
   --ease-road: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Плашка демонстрационного прототипа над меню. */
+:root[data-demo] {
+  --demo-h: 2rem;
 }
 
 @theme inline {

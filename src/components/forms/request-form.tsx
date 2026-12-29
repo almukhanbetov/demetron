@@ -8,7 +8,7 @@ import { Controller, useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { routes } from "@/config/site";
+import { routes, site } from "@/config/site";
 import { services } from "@/data/services";
 import { useShipmentDraft } from "@/hooks/use-shipment-draft";
 import { buildRequestLink, type RequestChannel } from "@/lib/api/requests";
@@ -29,7 +29,8 @@ export function RequestForm({
   const { draft } = useShipmentDraft();
   const [prepared, setPrepared] = useState<{
     channel: RequestChannel;
-    href: string;
+    /** null в демо-режиме: заявка никуда не уходит */
+    href: string | null;
   } | null>(null);
   const {
     control,
@@ -54,6 +55,7 @@ export function RequestForm({
 
   const send = (channel: RequestChannel) =>
     handleSubmit((values) => {
+      if (site.isDemo) return setPrepared({ channel, href: null });
       const href = buildRequestLink(values, channel);
       setPrepared({ channel, href });
       if (channel === "whatsapp")
@@ -165,7 +167,22 @@ export function RequestForm({
       </div>
 
       <div aria-live="polite" className="sm:col-span-2">
-        {prepared ? (
+        {prepared && !prepared.href ? (
+          <p className="flex items-start gap-2.5">
+            <CheckIcon
+              aria-hidden
+              className="mt-0.5 size-5 shrink-0 text-signal-ink"
+            />
+            <span>
+              Форма заполнена верно, но заявка не отправлена: это
+              демонстрационный прототип. В рабочей версии откроется{" "}
+              {prepared.channel === "whatsapp"
+                ? "WhatsApp"
+                : "почтовая программа"}{" "}
+              с готовым текстом.
+            </span>
+          </p>
+        ) : prepared?.href ? (
           <p className="flex items-start gap-2.5">
             <CheckIcon
               aria-hidden
@@ -190,8 +207,9 @@ export function RequestForm({
           </p>
         ) : (
           <p className="text-mute-light">
-            Откроется WhatsApp или почта с готовым текстом. Сайт не сохраняет
-            ваши данные.
+            {site.isDemo
+              ? "Демо-режим: форма проверит данные, но никуда их не отправит."
+              : "Откроется WhatsApp или почта с готовым текстом. Сайт не сохраняет ваши данные."}
           </p>
         )}
       </div>

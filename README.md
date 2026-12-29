@@ -7,11 +7,28 @@
 ```bash
 npm install
 npm run dev          # разработка, http://localhost:3000
-npm run build && npm start
+npm run build        # статическая сборка в out/
+npm start            # просмотр out/, http://localhost:3000
 npm run lint && npm run typecheck && npm run format:check
 ```
 
-Адрес сайта для SEO задаёт `NEXT_PUBLIC_SITE_URL` (по умолчанию `https://demeton.kz`).
+## Публикация на GitHub Pages
+
+Адрес: https://almukhanbetov.github.io/demetron/
+
+Каждый push в `main` запускает `.github/workflows/deploy.yml`: проверки, сборка, публикация `out/`. Один раз нужно включить Pages в репозитории: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+
+| Переменная              | Локально             | GitHub Pages                               | Назначение      |
+| ----------------------- | -------------------- | ------------------------------------------ | --------------- |
+| `NEXT_PUBLIC_BASE_PATH` | пусто                | `/demetron`                                | Подпапка сайта  |
+| `NEXT_PUBLIC_SITE_URL`  | `https://demeton.kz` | `https://almukhanbetov.github.io/demetron` | Адрес для SEO   |
+| `NEXT_PUBLIC_DEMO_MODE` | включён              | `true`                                     | Режим прототипа |
+
+Next.js собирает сайт как набор статических файлов (`output: "export"`). Путь к фото в `<Image>` указывайте без префикса, например `/images/photo.jpg`: его добавляет `src/lib/image-loader.ts`. Уменьшенные WebP создаёт `scripts/optimize-images.mjs` перед `dev` и `build`; исходники — JPG в `public/images`.
+
+## Режим прототипа
+
+По умолчанию включён: в шапке видна плашка, страницы закрыты от индексации, форма заявки проверяет данные, но ничего не отправляет. Обычные ссылки на телефон, WhatsApp и почту компании работают. Выключить: `NEXT_PUBLIC_DEMO_MODE=false`.
 
 ## Структура
 
@@ -45,7 +62,7 @@ npm run lint && npm run typecheck && npm run format:check
 Компоненты не знают об источнике данных. Менять нужно три функции:
 
 - `findShipment` в `src/lib/api/tracking.ts`
-- `buildRequestLink` в `src/lib/api/requests.ts` (сейчас открывает WhatsApp или почту с готовым текстом)
+- `buildRequestLink` в `src/lib/api/requests.ts` (вне режима прототипа открывает WhatsApp или почту с готовым текстом)
 - `estimateQuote` в `src/lib/quote.ts`
 
 ## Языки
@@ -64,4 +81,5 @@ npm run lint && npm run typecheck && npm run format:check
 - `canyon-road`: https://stocksnap.io/photo/roadtrip-usa-1NSWGNVTL1
 
 Контур Казахстана: Natural Earth, public domain.
+
 # demetron

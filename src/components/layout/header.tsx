@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { company, contactLinks } from "@/config/company";
 import { getDictionary } from "@/config/i18n";
 import { navigation } from "@/config/navigation";
-import { routes } from "@/config/site";
+import { routes, site } from "@/config/site";
 import { useScrolled } from "@/hooks/use-scrolled";
 import { cn } from "@/lib/utils";
 import { LocaleSwitcher } from "./locale-switcher";
@@ -26,7 +26,12 @@ export function Header() {
         scrolled ? "border-line-dark glass" : "border-transparent",
       )}
     >
-      <div className="shell flex h-(--header-h) items-center gap-6">
+      {site.isDemo && (
+        <p className="flex h-(--demo-h) items-center justify-center bg-graphite px-3 text-center text-sm leading-none font-medium text-signal">
+          Демонстрационный прототип. Заявки не отправляются.
+        </p>
+      )}
+      <div className="shell flex h-(--bar-h) items-center gap-6">
         <Logo />
 
         <nav

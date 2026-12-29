@@ -47,7 +47,7 @@ export function MobileMenu() {
         <SheetDescription className="sr-only">
           Разделы сайта и контакты
         </SheetDescription>
-        <div className="flex h-(--header-h) shrink-0 items-center justify-between px-5">
+        <div className="flex h-(--bar-h) shrink-0 items-center justify-between px-5">
           <div onClick={close}>
             <Logo />
           </div>

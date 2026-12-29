@@ -18,7 +18,6 @@ export function HeroSection() {
             fill
             preload
             fetchPriority="high"
-            quality={85}
             sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
             className="object-cover object-[27%_60%] sm:object-[30%_75%]"
           />

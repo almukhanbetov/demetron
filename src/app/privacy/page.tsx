@@ -1,7 +1,7 @@
 import { PageHero } from "@/components/layout/page-hero";
 import { DemoNote } from "@/components/ui/demo-note";
 import { company, contactLinks } from "@/config/company";
-import { routes } from "@/config/site";
+import { routes, site } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = {
@@ -24,7 +24,9 @@ const sections = [
   },
   {
     title: "Что происходит с заявкой сейчас",
-    text: "Сайт не хранит заявки на сервере. Он собирает текст и открывает WhatsApp или почтовую программу на вашем устройстве, а отправляете сообщение вы сами. Дальше действуют правила этих сервисов.",
+    text: site.isDemo
+      ? "Это демонстрационный прототип. Форма только проверяет заполнение: данные не сохраняются и никуда не отправляются."
+      : "Сайт не хранит заявки на сервере. Он собирает текст и открывает WhatsApp или почтовую программу на вашем устройстве, а отправляете сообщение вы сами. Дальше действуют правила этих сервисов.",
   },
   {
     title: "Аналитика и cookies",

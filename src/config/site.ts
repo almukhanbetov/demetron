@@ -3,7 +3,17 @@ export const site = {
   title: "DeMeton.kz — автомобильные грузоперевозки по Казахстану",
   description:
     "Автомобильные грузоперевозки для бизнеса: междугородние, городские и международные. Рассчитайте предварительную стоимость и оставьте заявку.",
+  /**
+   * Демонстрационный прототип: плашка в шапке, запрет индексации, заявки не отправляются.
+   * Выключается только явным NEXT_PUBLIC_DEMO_MODE=false.
+   */
+  isDemo: process.env.NEXT_PUBLIC_DEMO_MODE !== "false",
 } as const;
+
+/** Абсолютный адрес страницы с учётом подпапки сайта и завершающего слеша. */
+export function absoluteUrl(path: string): string {
+  return `${site.url}${path.replace(/\/$/, "")}/`;
+}
 
 export const routes = {
   home: "/",
