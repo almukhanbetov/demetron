@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = {
   ...pageMetadata(
     "Политика конфиденциальности",
-    "Как DeMeton.kz обращается с данными посетителей сайта.",
+    "Как DeMetron.kz обращается с данными посетителей сайта.",
     routes.privacy,
   ),
   robots: { index: false },

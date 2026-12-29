@@ -1,6 +1,6 @@
-# DeMeton.kz
+# DeMetron.kz
 
-Корпоративный сайт транспортной компании ИП «DeMeton.kz». Этап 1: frontend без backend.
+Корпоративный сайт транспортной компании ИП «DeMetron.kz». Этап 1: frontend без backend.
 
 ## Запуск
 
@@ -18,11 +18,11 @@ npm run lint && npm run typecheck && npm run format:check
 
 Каждый push в `main` запускает `.github/workflows/deploy.yml`: проверки, сборка, публикация `out/`. Один раз нужно включить Pages в репозитории: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
 
-| Переменная              | Локально             | GitHub Pages                               | Назначение      |
-| ----------------------- | -------------------- | ------------------------------------------ | --------------- |
-| `NEXT_PUBLIC_BASE_PATH` | пусто                | `/demetron`                                | Подпапка сайта  |
-| `NEXT_PUBLIC_SITE_URL`  | `https://demeton.kz` | `https://almukhanbetov.github.io/demetron` | Адрес для SEO   |
-| `NEXT_PUBLIC_DEMO_MODE` | включён              | `true`                                     | Режим прототипа |
+| Переменная              | Локально              | GitHub Pages                               | Назначение      |
+| ----------------------- | --------------------- | ------------------------------------------ | --------------- |
+| `NEXT_PUBLIC_BASE_PATH` | пусто                 | `/demetron`                                | Подпапка сайта  |
+| `NEXT_PUBLIC_SITE_URL`  | `https://demetron.kz` | `https://almukhanbetov.github.io/demetron` | Адрес для SEO   |
+| `NEXT_PUBLIC_DEMO_MODE` | включён               | `true`                                     | Режим прототипа |
 
 Next.js собирает сайт как набор статических файлов (`output: "export"`). Путь к фото в `<Image>` указывайте без префикса, например `/images/photo.jpg`: его добавляет `src/lib/image-loader.ts`. Уменьшенные WebP создаёт `scripts/optimize-images.mjs` перед `dev` и `build`; исходники — JPG в `public/images`.
 

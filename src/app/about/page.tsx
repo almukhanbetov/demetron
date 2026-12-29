@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "О компании",
-  "ИП «DeMeton.kz» — казахстанская транспортная компания, автомобильные грузоперевозки.",
+  "ИП «DeMetron.kz» — казахстанская транспортная компания, автомобильные грузоперевозки.",
   routes.about,
 );
 

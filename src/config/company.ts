@@ -3,8 +3,8 @@
  * ИИН и банковские реквизиты сюда не добавлять: публикация не согласована.
  */
 export const company = {
-  brand: "DeMeton.kz",
-  legalName: "ИП «DeMeton.kz»",
+  brand: "DeMetron.kz",
+  legalName: "ИП «DeMetron.kz»",
   director: "Джумагулов Айдос Кинжебекович",
   phone: { display: "+7 771 855-05-05", e164: "+77718550505" },
   whatsapp: { display: "+7 771 855-05-05", digits: "77718550505" },

@@ -29,7 +29,7 @@ export function Logo({ className }: { className?: string }) {
     >
       <LogoMark className="size-9" />
       <span className="font-display text-[1.75rem] leading-none font-extrabold tracking-[0.005em]">
-        DeMeton<span className="text-signal">.kz</span>
+        DeMetron<span className="text-signal">.kz</span>
       </span>
     </Link>
   );

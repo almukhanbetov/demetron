@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "Контакты",
-  "Телефон, WhatsApp, почта и адрес DeMeton.kz. Оставьте заявку на перевозку груза.",
+  "Телефон, WhatsApp, почта и адрес DeMetron.kz. Оставьте заявку на перевозку груза.",
   routes.contacts,
 );
 

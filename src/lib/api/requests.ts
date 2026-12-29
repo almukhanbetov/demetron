@@ -11,7 +11,7 @@ function requestText({
   message,
 }: RequestFormValues): string {
   return [
-    "Заявка с сайта DeMeton.kz",
+    "Заявка с сайта DeMetron.kz",
     `Имя: ${name}`,
     `Телефон: ${phone}`,
     `Услуга: ${getService(service)?.title ?? "нужна консультация"}`,
