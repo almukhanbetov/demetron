@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ---------- Дизайн-токены DeMeton.kz ---------- */
+:root {
+  /* Палитра бренда */
+  --graphite: #101a20;
+  --steel: #14262d;
+  --signal: #fe713b;
+  --paper: #f5f5f0;
+  --white: #ffffff;
+
+  /* Производные оттенки */
+  --signal-hover: #ff8757;
+  --signal-ink: #b23c0f; /* оранжевый для текста на светлом, контраст ≥ 4.5:1 */
+  --steel-soft: #1d343d;
+  --mute-on-light: #54636a;
+  --mute-on-dark: #a9b8bd;
+  --line-on-light: #d9dbd3;
+  --line-on-dark: rgb(255 255 255 / 0.14);
+
+  /* Семантика shadcn/ui */
+  --background: var(--paper);
+  --foreground: var(--graphite);
+  --popover: var(--white);
+  --popover-foreground: var(--graphite);
+  --primary: var(--signal);
+  --primary-foreground: var(--graphite);
+  --secondary: var(--steel);
+  --secondary-foreground: var(--white);
+  --muted: #ebebe4;
+  --muted-foreground: var(--mute-on-light);
+  --accent: #ebebe4;
+  --accent-foreground: var(--graphite);
+  --destructive: #b3261e;
+  --border: var(--line-on-light);
+  --input: #b9bfb9;
+  --ring: var(--signal);
+
+  --radius: 0.375rem;
+  --header-h: 4.5rem;
+  --ease-road: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-graphite: var(--graphite);
+  --color-steel: var(--steel);
+  --color-steel-soft: var(--steel-soft);
+  --color-signal: var(--signal);
+  --color-signal-hover: var(--signal-hover);
+  --color-signal-ink: var(--signal-ink);
+  --color-paper: var(--paper);
+  --color-mute-light: var(--mute-on-light);
+  --color-mute-dark: var(--mute-on-dark);
+  --color-line-light: var(--line-on-light);
+  --color-line-dark: var(--line-on-dark);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-sofia), system-ui, sans-serif;
+  --font-display: var(--font-sofia-condensed), "Arial Narrow", sans-serif;
+
+  --radius-sm: 0.25rem;
+  --radius-md: var(--radius);
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+
+  --ease-road: var(--ease-road);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--signal);
+    color: var(--graphite);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Типографика: сжатый гротеск, как надписи на бортах */
+@utility type-hero {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.5rem, min(13vw, 25svh), 13.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+}
+
+@utility type-page {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3rem, 9vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.012em;
+}
+
+@utility type-section {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
+  line-height: 0.93;
+  letter-spacing: -0.01em;
+}
+
+@utility type-tile {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.875rem, 2.7vw, 2.625rem);
+  line-height: 1;
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+@utility section-y {
+  padding-block: clamp(4.5rem, 9vw, 9rem);
+}
+
+@utility glass {
+  background: rgb(16 26 32 / 0.9);
+  backdrop-filter: blur(18px) saturate(1.3);
+}
+
+/* ---------- Переходы между страницами (React ViewTransition) ---------- */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+::view-transition-new(.page-enter) {
+  animation: page-in 420ms var(--ease-road) both;
+}
+::view-transition-old(.page-exit) {
+  animation: page-out 160ms ease-out both;
+}
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  z-index: 10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-new(*),
+  ::view-transition-old(*),
+  ::view-transition-group(*) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
